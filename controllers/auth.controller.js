@@ -72,7 +72,7 @@ export const signIn = async (req, res, next) => {
             throw error;
         }
 
-        const token = jwt.sign({ id: user._id }, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
+        const token = jwt.sign({ id: user._id, name: user.name, email: user.email }, JWT_SECRET, { expiresIn: JWT_EXPIRES_IN });
 
         res.status(200).json({
             message: "User signed in successfully",
